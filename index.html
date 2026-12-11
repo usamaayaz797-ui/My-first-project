@@ -1,10 +1,260 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My First Project</title>
-</head>
-<body>
-    <h1>Hello World!</h1>
-    <p>My first GitHub project.</p>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f8fc" />
+    <meta
+      name="description"
+      content="A simple, private student roster for keeping names and roll numbers organized."
+    />
+    <title>Student Hub — Student management</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="top">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="Student Hub home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m3 9 9-5 9 5-9 5-9-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M6.5 11v4.2c0 .6 2.5 2.8 5.5 2.8s5.5-2.2 5.5-2.8V11M21 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name">student<span>hub</span></span>
+        </a>
+
+        <p class="sidebar-label">Workspace</p>
+        <nav aria-label="Main navigation">
+          <a class="nav-link is-active" href="#student-directory" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20m6.5-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm6.5-6.8a3.5 3.5 0 0 1 0 6.8m2 4h.6a3.4 3.4 0 0 1 3.4 3.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Students</span>
+            <span class="nav-count" id="sidebar-count">0</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-tip">
+          <span class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4.2 12.6c.7.5 1.2 1.2 1.2 2.1h6c0-.9.5-1.6 1.2-2.1A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <p class="tip-title">Good to know</p>
+          <p class="tip-copy">Your roster is saved automatically in this browser.</p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Ready to manage your class</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="topline">
+          <div class="breadcrumb" aria-label="Breadcrumb">
+            <span>Workspace</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <strong>Students</strong>
+          </div>
+          <div class="privacy-badge">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 2.5 4 5v4.4c0 3.6 2.6 6.8 6 8.1 3.4-1.3 6-4.5 6-8.1V5l-6-2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="m7.5 9.8 1.7 1.7 3.4-3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Private &amp; local</span>
+          </div>
+        </div>
+
+        <header class="page-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Student directory</p>
+            <h1>Manage your students</h1>
+            <p class="page-subtitle">One clear view of your classroom, built for the everyday.</p>
+          </div>
+          <button class="button button-primary header-action" id="focus-add-button" type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Add student</span>
+          </button>
+        </header>
+
+        <section class="overview-card" aria-label="Roster overview">
+          <div class="overview-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20m6.5-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm6.5-6.8a3.5 3.5 0 0 1 0 6.8m2 4h.6a3.4 3.4 0 0 1 3.4 3.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="overview-total">
+            <span class="stat-label">Enrolled students</span>
+            <div class="stat-value-line">
+              <strong id="total-count">0</strong>
+              <span>student records</span>
+            </div>
+          </div>
+          <div class="overview-divider" aria-hidden="true"></div>
+          <div class="overview-save-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="m5 10.2 3.1 3.1L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="overview-save-copy">
+            <strong id="save-state">Saved on this device</strong>
+            <span id="save-detail">Changes stay in your browser</span>
+          </div>
+          <span class="overview-decoration" aria-hidden="true"></span>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel form-panel" aria-labelledby="add-heading">
+            <div class="panel-heading form-heading">
+              <div class="heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-6A3.5 3.5 0 0 0 3 18.5V20m6.5-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm9-4v6m-3-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <h2 id="add-heading">Add a student</h2>
+                <p>Enter their details to add them to your class list.</p>
+              </div>
+            </div>
+
+            <form id="student-form" novalidate>
+              <div class="form-field">
+                <label for="student-name">Student name</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="6.5" r="3" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3.5 17a6.5 6.5 0 0 1 13 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <input
+                    id="student-name"
+                    name="studentName"
+                    type="text"
+                    placeholder="e.g. Ayesha Khan"
+                    maxlength="80"
+                    autocomplete="off"
+                    aria-describedby="name-error"
+                    required
+                  />
+                </div>
+                <p class="field-error" id="name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="roll-number">Roll number</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5.5 3.5h9A1.5 1.5 0 0 1 16 5v12l-2.5-1.5L11 17l-2.5-1.5L6 17V5a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M8 7h5m-5 3h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <input
+                    id="roll-number"
+                    name="rollNumber"
+                    type="text"
+                    placeholder="e.g. 2026-014"
+                    maxlength="30"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="roll-hint roll-error"
+                    required
+                  />
+                </div>
+                <p class="field-hint" id="roll-hint">Use a unique roll number for each student.</p>
+                <p class="field-error" id="roll-error" aria-live="polite"></p>
+              </div>
+
+              <button class="button button-primary submit-button" type="submit">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span>Add student</span>
+              </button>
+              <p class="form-footnote">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                  <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+                Only stored in this browser
+              </p>
+            </form>
+          </section>
+
+          <section class="panel directory-panel" id="student-directory" aria-labelledby="directory-heading">
+            <div class="panel-heading directory-heading">
+              <div>
+                <div class="directory-title-line">
+                  <h2 id="directory-heading">Student list</h2>
+                  <span class="count-badge" id="table-count">0</span>
+                </div>
+                <p>Browse and manage your class roster.</p>
+              </div>
+            </div>
+
+            <div class="directory-controls">
+              <div class="search-wrap">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5" />
+                  <path d="m13.2 13.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <label class="sr-only" for="student-search">Search by name or roll number</label>
+                <input id="student-search" type="search" placeholder="Search name or roll number..." autocomplete="off" />
+              </div>
+              <span class="showing-count" id="showing-count">Showing 0 students</span>
+            </div>
+
+            <div class="table-scroll" id="table-container" hidden>
+              <table>
+                <caption class="sr-only">Student records with names, roll numbers, and dates added</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Roll number</th>
+                    <th class="date-column" scope="col">Date added</th>
+                    <th class="action-column" scope="col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="student-rows"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <path d="M18 12.5h14l9 9v21a2.5 2.5 0 0 1-2.5 2.5h-21a2.5 2.5 0 0 1-2.5-2.5V15a2.5 2.5 0 0 1 2.5-2.5Z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M32 13v8a1 1 0 0 0 1 1h7M22 29h12m-12 6h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="40.5" cy="39.5" r="7.5" fill="#e9f1ff" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M40.5 36v7m-3.5-3.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 id="empty-heading">No students yet</h3>
+              <p id="empty-copy">Add your first student with the form to get started.</p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="page-footer">
+          <span class="footer-brand">Student Hub</span>
+          <span class="footer-separator" aria-hidden="true">·</span>
+          <span>A simple space for a well-organized class.</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span class="toast-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="m5.5 10.3 3 3 6-6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span id="toast-message"></span>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
 </html>
